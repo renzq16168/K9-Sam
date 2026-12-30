@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<!-- k9Puppy: ItemAction Class="SpawnEntity" on BOTH Action0/Action1.
+	     v0.1.0 field report: quick clicks did nothing. Root cause per public
+	     V3.2 summon-book modlet (decompiled ItemActionSpawnEntity): the button
+	     must stay HELD for the full AnimWait or Spawn() silently never runs.
+	     AnimWait lowered 0.3 -> 0.1 and weapon-style Tags/DisplayType added.
+	     Backup summon path: placeable k9Kennel block (GameEvent, see blocks.xml).
+	     SpawnEntity does not consume the item; consumption/limit = M2 C#. -->
+	<append xpath="/items">
+		<item name="k9Puppy">
+			<property name="CustomIcon" value="k9Puppy"/>
+			<property name="CustomIconTint" value="ffffff"/>
+			<property name="DescriptionKey" value="k9PuppyDesc"/>
+			<property name="HoldType" value="21"/>
+			<property name="Meshfile" value="@:Other/Items/Misc/bookPrefab.prefab"/>
+			<property name="Material" value="Mpaper"/>
+			<property name="Stacknumber" value="10"/>
+			<property name="EconomicValue" value="1333"/>
+			<property name="Group" value="Ammo/Weapons,Ammo"/>
+			<property name="Tags" value="T0,weapon,attPerception"/>
+			<property name="ItemTypeIcon" value="book"/>
+			<property name="DisplayType" value="ammoGrenadeFire"/>
+			<property name="Weight" value="0"/>
+			<property name="K9Action" value="summon"/>
+			<property class="Action0">
+				<property name="Class" value="K9Summon, K9GermanShepherd"/>
+				<property name="AnimType" value="4"/>
+				<property name="AnimWait" value="0.1"/>
+				<property name="SoundWarn" value="wolfalert"/>
+				<property name="SoundAttack" value="wolfattack"/>
+			</property>
+			<property class="Action1">
+				<property name="Class" value="K9Summon, K9GermanShepherd"/>
+				<property name="AnimType" value="4"/>
+				<property name="AnimWait" value="0.1"/>
+				<property name="SoundWarn" value="wolfalert"/>
+				<property name="SoundAttack" value="wolfattack"/>
+			</property>
+		</item>
+		<item name="k9DogFood">
+			<property name="CustomIcon" value="k9DogFood"/>
+			<property name="CustomIconTint" value="ffffff"/>
+			<property name="DescriptionKey" value="k9DogFoodDesc"/>
+			<property name="HoldType" value="21"/>
+			<property name="Meshfile" value="@:Other/Items/Misc/bookPrefab.prefab"/>
+			<property name="Material" value="Mpaper"/>
+			<property name="Stacknumber" value="50"/>
+			<property name="EconomicValue" value="40"/>
+			<property name="Group" value="Food/Cooking"/>
+			<property class="Action0">
+				<property name="Class" value="Eat"/>
+				<property name="Delay" value="2"/>
+			</property>
+			<effect_group tiered="false">
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffK9OwnerBond"/>
+			</effect_group>
+		</item>
+		<item name="k9Treat">
+			<property name="CustomIcon" value="k9Treat"/>
+			<property name="CustomIconTint" value="ffffff"/>
+			<property name="DescriptionKey" value="k9TreatDesc"/>
+			<property name="HoldType" value="21"/>
+			<property name="Meshfile" value="@:Other/Items/Misc/bookPrefab.prefab"/>
+			<property name="Material" value="Mpaper"/>
+			<property name="Stacknumber" value="50"/>
+			<property name="EconomicValue" value="15"/>
+			<property name="Group" value="Food/Cooking"/>
+			<property class="Action0">
+				<property name="Class" value="Eat"/>
+				<property name="Delay" value="2"/>
+			</property>
+			<effect_group tiered="false">
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffK9OwnerBond"/>
+			</effect_group>
+		</item>
+		<item name="k9Ball">
+			<property name="CustomIcon" value="k9Ball"/>
+			<property name="CustomIconTint" value="ffffff"/>
+			<property name="DescriptionKey" value="k9BallDesc"/>
+			<property name="HoldType" value="21"/>
+			<property name="Meshfile" value="@:Other/Items/Misc/bookPrefab.prefab"/>
+			<property name="Material" value="Mpaper"/>
+			<property name="Stacknumber" value="10"/>
+			<property name="EconomicValue" value="20"/>
+			<property name="Group" value="Resources"/>
+		</item>
+		<item name="k9Medkit">
+			<property name="CustomIcon" value="k9Medkit"/>
+			<property name="CustomIconTint" value="ffffff"/>
+			<property name="DescriptionKey" value="k9MedkitDesc"/>
+			<property name="HoldType" value="21"/>
+			<property name="Meshfile" value="@:Other/Items/Misc/bookPrefab.prefab"/>
+			<property name="Material" value="Mpaper"/>
+			<property name="Stacknumber" value="10"/>
+			<property name="EconomicValue" value="120"/>
+			<property name="Group" value="Science"/>
+			<property class="Action0">
+				<property name="Class" value="Eat"/>
+				<property name="Delay" value="2"/>
+			</property>
+			<effect_group tiered="false">
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffK9OwnerBond"/>
+			</effect_group>
+		</item>
+		<item name="k9Whistle">
+			<property name="CustomIcon" value="k9Whistle"/>
+			<property name="CustomIconTint" value="ffffff"/>
+			<property name="DescriptionKey" value="k9WhistleDesc"/>
+			<property name="HoldType" value="21"/>
+			<property name="Meshfile" value="@:Other/Items/Misc/bookPrefab.prefab"/>
+			<property name="Material" value="Mpaper"/>
+			<property name="Stacknumber" value="1"/>
+			<property name="EconomicValue" value="200"/>
+			<property name="Group" value="Ammo/Weapons,Ammo"/>
+			<property name="Tags" value="T0,weapon,attPerception"/>
+			<property name="ItemTypeIcon" value="book"/>
+			<property name="DisplayType" value="ammoGrenadeFire"/>
+			<property name="Weight" value="0"/>
+			<property name="K9Action" value="whistle"/>
+			<property class="Action0">
+				<property name="Class" value="K9Summon, K9GermanShepherd"/>
+				<property name="AnimType" value="4"/>
+				<property name="AnimWait" value="0.1"/>
+				<property name="SoundWarn" value="wolfalert"/>
+				<property name="SoundAttack" value="wolfattack"/>
+			</property>
+			<property class="Action1">
+				<property name="Class" value="K9Summon, K9GermanShepherd"/>
+				<property name="AnimType" value="4"/>
+				<property name="AnimWait" value="0.1"/>
+				<property name="SoundWarn" value="wolfalert"/>
+				<property name="SoundAttack" value="wolfattack"/>
+			</property>
+		</item>
+		<item name="meleeHandK9Shepherd">
+			<property name="Extends" value="meleeHandAnimalWolf"/>
+			<property name="Material" value="Mpaper"/>
+			<effect_group name="Base Effects">
+				<passive_effect name="EntityDamage" operation="base_set" value="50"/>
+			</effect_group>
+		</item>
+	</append>
+</configs>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<append xpath="/buffs">
+		<!-- Owner "战斗伙伴": 10 min, slight stamina regen + slow heal.
+		     Passive names HealthChangeOT / StaminaChangeOT follow vanilla usage. -->
+		<buff name="buffK9OwnerBond">
+			<stack_type value="replace"/>
+			<duration value="600"/>
+			<effect_group>
+				<passive_effect name="StaminaChangeOT" operation="perc_add" value="0.1"/>
+				<passive_effect name="HealthChangeOT" operation="base_add" value="0.01"/>
+			</effect_group>
+		</buff>
+	</append>
+</configs>

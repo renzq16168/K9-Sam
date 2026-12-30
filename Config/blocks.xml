@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<!-- k9Kennel: placeable summon block, backup path if ticket click fails.
+	     Mechanism = OneClickShelter-proven GameEvent trigger block
+	     (Class=GameEvent + AddedEvent + DestroyOnEvent, tested V3.5.0 b16).
+	     Placing it fires k9Summon_hblj which spawns the shepherd nearby,
+	     then the block destroys itself. -->
+	<append xpath="/blocks">
+		<block name="k9Kennel">
+			<property name="CreativeMode" value="Player"/>
+			<property name="Class" value="GameEvent"/>
+			<property name="AddedEvent" value="k9Summon_hblj"/>
+			<property name="CustomIcon" value="k9Puppy"/>
+			<property name="CustomIconTint" value="ffffff"/>
+			<property name="DescriptionKey" value="k9KennelDesc"/>
+			<property name="Material" value="Mwood_regular"/>
+			<property name="WaterFlow" value="permitted"/>
+			<property name="Texture" value="241"/>
+			<property name="EconomicValue" value="1333"/>
+			<property name="EconomicBundleSize" value="1"/>
+			<property name="Group" value="Building,advBuilding"/>
+			<property name="FilterTags" value="MC_building"/>
+			<property name="DestroyOnEvent" value="true"/>
+			<property name="Tags" value="k9Kennel"/>
+			<drop event="Destroy" count="0"/>
+			<drop event="Fall" count="0" stick_chance="0"/>
+		</block>
+	</append>
+</configs>

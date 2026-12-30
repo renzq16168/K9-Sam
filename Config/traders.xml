@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<!-- traderAlways (count="all") is referenced by every trader in V3.4 raw
+	     traders.xml. Price = EconomicValue 1333 x buy_markup 3 = ~3999 dukes. -->
+	<append xpath="/traders/trader_item_groups/trader_item_group[@name='traderAlways']">
+		<item name="k9Puppy"/>
+		<item name="k9Kennel"/>
+		<item name="k9DogFood"/>
+		<item name="k9Treat"/>
+		<item name="k9Ball"/>
+		<item name="k9Medkit"/>
+		<item name="k9Whistle"/>
+	</append>
+</configs>

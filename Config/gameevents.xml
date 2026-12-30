@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<!-- SpawnEntity game-event action: parameters follow vanilla
+	     block_tree_stump_bees (entity_names/single_choice/spawn_count/phase/
+	     safe_spawn/min_distance/max_distance/spawn_type=Position), minus
+	     add_to_group=zombies and is_aggressive (dog must stay friendly). -->
+	<append xpath="/gameevents">
+		<action_sequence name="k9Summon_hblj">
+			<property name="action_type" value="Game"/>
+			<property name="target_type" value="Block"/>
+			<property name="allow_while_dead" value="true"/>
+			<property name="refund_inactivity" value="false"/>
+			<action class="SpawnEntity">
+				<property name="entity_names" value="animalK9Shepherd"/>
+				<property name="single_choice" value="true"/>
+				<property name="spawn_count" value="1"/>
+				<property name="phase" value="0"/>
+				<property name="safe_spawn" value="true"/>
+				<property name="min_distance" value="2"/>
+				<property name="max_distance" value="3"/>
+				<property name="spawn_type" value="Position"/>
+			</action>
+			<action class="PlaySound">
+				<property name="phase" value="0"/>
+				<property name="sound" value="wolfalert"/>
+			</action>
+		</action_sequence>
+	</append>
+</configs>

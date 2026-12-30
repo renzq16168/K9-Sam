@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<append xpath="/recipes">
+		<recipe name="k9Kennel" count="1" craft_time="60">
+			<ingredient name="resourceWood" count="20"/>
+			<ingredient name="resourceLeather" count="2"/>
+		</recipe>
+		<recipe name="k9DogFood" count="2" craft_time="30">
+			<ingredient name="foodRawMeat" count="2"/>
+			<ingredient name="foodCornMeal" count="2"/>
+			<ingredient name="resourceAnimalFat" count="1"/>
+		</recipe>
+		<recipe name="k9Treat" count="4" craft_time="15">
+			<ingredient name="foodCornMeal" count="1"/>
+			<ingredient name="resourceBone" count="1"/>
+		</recipe>
+		<recipe name="k9Ball" count="1" craft_time="20">
+			<ingredient name="resourceLeather" count="2"/>
+			<ingredient name="resourceWood" count="2"/>
+		</recipe>
+		<recipe name="k9Whistle" count="1" craft_time="30">
+			<ingredient name="resourceWood" count="5"/>
+			<ingredient name="resourceLeather" count="1"/>
+		</recipe>
+		<recipe name="k9Medkit" count="1" craft_time="30">
+			<ingredient name="medicalFirstAidBandage" count="2"/>
+			<ingredient name="resourceAnimalFat" count="1"/>
+		</recipe>
+	</append>
+</configs>

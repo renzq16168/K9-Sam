@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<!-- animalK9Shepherd: extends vanilla animalWolf (V3.4 raw entityclasses verified).
+	     M2: Class points at our EntityK9Shepherd (follow/owner/turret-safe
+	     in C#). AITarget class lists still restrict combat to EntityZombie.
+	     Wander/Territorial removed so EAI does not fight the follow logic. -->
+	<append xpath="/entity_classes">
+		<entity_class name="animalK9Shepherd" extends="animalWolf">
+			<property name="Class" value="EntityK9Shepherd, K9GermanShepherd"/>
+			<property name="UserSpawnType" value="Menu"/>
+			<property name="Tags" value="entity,animal,pet,k9,dog"/>
+			<property name="IsEnemyEntity" value="false"/>
+			<property name="SizeScale" value="0.9"/>
+			<property name="Mass" value="80"/>
+			<property name="SightRange" value="25"/>
+			<property name="AITask-1" value="BreakBlock"/>
+			<property name="AITask-2" value="ApproachAndAttackTarget" data="class=EntityZombie,25"/>
+			<property name="AITask-3" value="Look"/>
+			<property name="AITask-4" value=""/>
+			<property name="AITask-5" value=""/>
+			<property name="AITask-6" value=""/>
+			<property name="AITask-7" value=""/>
+			<property name="AITask-8" value=""/>
+			<property name="AITarget-1" value="SetAsTargetIfHurt" data="class=EntityZombie"/>
+			<property name="AITarget-2" value="BlockingTargetTask"/>
+			<property name="AITarget-3" value="SetNearestEntityAsTarget" data="class=EntityZombie,18,12"/>
+			<property name="AITarget-4" value=""/>
+			<property name="MoveSpeed" value="0.45"/>
+			<property name="MoveSpeedAggro" value="1.2, 1.3"/>
+			<property name="ExperienceGain" value="0"/>
+			<property name="NavObject" value="animaltracking_wolf"/>
+			<property name="HandItem" value="meleeHandK9Shepherd"/>
+			<effect_group name="Base Effects">
+				<passive_effect name="HealthMax" operation="base_set" value="1000"/>
+			</effect_group>
+		</entity_class>
+		<!-- Puppy variant (spec: HP 90). M1 ticket summons the adult; growth is M2+. -->
+		<entity_class name="animalK9Puppy" extends="animalK9Shepherd">
+			<property name="SizeScale" value="0.55"/>
+			<property name="Mass" value="35"/>
+			<effect_group name="Base Effects">
+				<passive_effect name="HealthMax" operation="base_set" value="400"/>
+			</effect_group>
+		</entity_class>
+	</append>
+</configs>

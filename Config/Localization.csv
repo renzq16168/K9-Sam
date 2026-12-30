@@ -1,0 +1,19 @@
+Key,Source,Context,Changes,English,schinese,tchinese
+k9Puppy,items,,,Combat Partner Sam,战宠Sam,战宠Sam
+k9PuppyDesc,items,,,"Hold mouse about 1 second to summon and bond a German Shepherd (one per player, ticket consumed). Or place a K9 Kennel. It follows you, fights zombies only, turrets/traps cannot hurt it. Hotkeys: Home/PgUp/PgDn/H/End/G.",按住左键或右键约1秒，召唤德国黑背战斗伙伴并建立绑定（每人限一只，券会消耗）。也可放置「犬舍」部署。它跟随作战、只咬僵尸、发现僵尸接近会吠叫预警，炮台和陷阱伤不到它。热键指挥：Home 过来 / PgUp 跟随 / PgDn 待命 / H 口哨 / End 让路 / G 攻击准星僵尸。,按住左键或右键约1秒，召唤德国黑背战斗伙伴并建立绑定（每人限一只，券会消耗）。也可放置「犬舍」部署。它跟随作战、只咬僵尸、发现僵尸接近会吠叫预警，炮台和陷阱伤不到它。热键指挥：Home 过来 / PgUp 跟随 / PgDn 待命 / H 口哨 / End 让路 / G 攻击准星僵尸。
+k9DogFood,items,,,K9 Combat Ration,K9 战斗口粮,K9 战斗口粮
+k9DogFoodDesc,items,,,Combat ration for your shepherd. Using it grants the partner buff.,黑背的战斗口粮。使用可获得「战斗伙伴」增益。,黑背的战斗口粮。使用可获得「战斗伙伴」增益。
+k9Treat,items,,,K9 Energy Bar,K9 能量棒,K9 能量棒
+k9TreatDesc,items,,,Quick energy for your shepherd. Using it grants the partner buff.,快速补充体力的能量棒。使用可获得「战斗伙伴」增益。,快速补充体力的能量棒。使用可获得「战斗伙伴」增益。
+k9Ball,items,,,K9 Training Ball,训练球,训练球
+k9BallDesc,items,,,Training ball for reaction and obedience drills.,保持黑背反应与服从性的训练球。,保持黑背反应与服从性的训练球。
+k9Medkit,items,,,K9 Medkit,犬用急救包,犬用急救包
+k9MedkitDesc,items,,,First aid for your shepherd. Using it grants the partner buff.,给黑背疗伤的急救包。使用可获得「战斗伙伴」增益。,给黑背疗伤的急救包。使用可获得「战斗伙伴」增益。
+buffK9OwnerBond,items,,,Combat Partner,战斗伙伴,战斗伙伴
+buffK9OwnerBondDesc,items,,,"Your shepherd holds your flank: stamina regen up, slow healing.",黑背在侧翼警戒，耐力恢复提升，缓慢回血。,黑背在侧翼警戒，耐力恢复提升，缓慢回血。
+k9Kennel,items,,,Combat Partner Sam,战宠Sam,战宠Sam
+k9KennelDesc,items,,,Place to deploy a German Shepherd combat partner nearby; the kennel then disappears.,放置后在附近部署一只德国黑背战斗伙伴，犬舍随即消失。,放置后在附近部署一只德国黑背战斗伙伴，犬舍随即消失。
+k9Whistle,items,,,K9 Whistle,训犬口哨,训犬口哨
+k9WhistleDesc,items,,,"Hold mouse button: toggle shepherd follow/stay; whistling from far recalls it. Hotkeys: Home come, PgUp follow, PgDn stay, H whistle, End make-way, G attack crosshair zombie.",按住左键或右键：切换黑背跟随/待命；离得远时吹哨会把它召回身边。也可用热键指挥：Home 过来 / PgUp 跟随 / PgDn 待命 / H 口哨召回 / End 让路 / G 攻击准星指向的僵尸。,按住左键或右键：切换黑背跟随/待命；离得远时吹哨会把它召回身边。也可用热键指挥：Home 过来 / PgUp 跟随 / PgDn 待命 / H 口哨召回 / End 让路 / G 攻击准星指向的僵尸。
+animalK9Shepherd,items,,,German Shepherd,德国黑背,德国黑背
+animalK9Puppy,items,,,German Shepherd Puppy,黑背幼犬,黑背幼犬
