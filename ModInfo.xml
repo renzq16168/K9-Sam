@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xml>
+	<Name value="K9GermanShepherd"/>
+	<DisplayName value="K9战宠：德国黑背"/>
+	<Version value="1.7.0"/>
+	<Description value="Bonded German Shepherd you can name (k9 name). Hotkeys: Home come, PgUp follow, PgDn stay, H whistle, End make-way, G attack crosshair zombie. Black-saddle/tan coat, follows naturally, fights zombies only, ignored by turrets/traps. Run the installer bat first (compiles DLL + installs to Mods), EAC off."/>
+	<Author value="Maeda / HuangBuLaJi"/>
+	<Website value=""/>
+</xml>
