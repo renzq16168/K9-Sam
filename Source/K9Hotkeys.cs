@@ -32,6 +32,7 @@ using UnityEngine;
 /// </summary>
 public class K9Hotkeys : MonoBehaviour
 {
+    private static string storedDogName;
     private static K9Hotkeys instance;
     private static int lastPollFrame = -1;
     private static float lastNoticeTime = -100f;
@@ -89,6 +90,8 @@ public class K9Hotkeys : MonoBehaviour
             else if (Input.GetKeyDown(KeyCode.End)) action = "way";
             else if (Input.GetKeyDown(KeyCode.H)) action = "whistle";
             else if (Input.GetKeyDown(KeyCode.G)) action = "attack";
+            else if (Input.GetKeyDown(KeyCode.V)) action = "store";
+            else if (Input.GetKeyDown(KeyCode.B)) action = "stance";
             if (action == null) return;
 
             // Debounce: one command per 0.35s, so a key repeat or a
@@ -131,6 +134,29 @@ public class K9Hotkeys : MonoBehaviour
 
         string ownerId = K9Manager.GetPersistentId(player);
         EntityK9Shepherd dog = K9Manager.FindDogOf(world, ownerId, -1);
+        if (action == "store")
+        {
+            // v1.9.0 free store/release like a drone (V key).
+            if (dog != null)
+            {
+                storedDogName = dog.DogName;
+                dog.MarkToUnload();
+                K9Manager.Notify(player, storedDogName + " 已收回。按 V 随时放出来。");
+                Log.Out("[K9] dog stored by owner (V).");
+            }
+            else
+            {
+                EntityK9Shepherd released = K9Manager.SpawnDogFor(player);
+                if (released != null)
+                {
+                    if (!string.IsNullOrEmpty(storedDogName)) released.SetDogName(storedDogName);
+                    K9Manager.Notify(player, released.DogName + " 放出来了，跟随作战。");
+                    Log.Out("[K9] dog released by owner (V).");
+                }
+                else NoticeThrottled(player, "放出失败：看日志 [K9] 报错。");
+            }
+            return;
+        }
         if (dog == null)
         {
             NoticeThrottled(player, "你还没有黑背。先用召唤券（按住左键）或放置犬舍召唤，热键指挥才生效。");
@@ -144,7 +170,13 @@ public class K9Hotkeys : MonoBehaviour
     /// the player typed the verb on purpose).</summary>
     public static void ExecuteForDog(string action, EntityPlayer player, EntityK9Shepherd dog)
     {
-        if (action == "come")
+        if (action == "stance")
+        {
+            dog.Stance = (dog.Stance + 1) % 3;
+            string[] names = new string[] { "协助（你打谁它打谁）", "防御（你被打它才反击）", "被动（只听手动指挥）" };
+            K9Manager.Notify(player, dog.DogName + " 姿态：" + names[dog.Stance] + "（B 切换）");
+        }
+        else if (action == "come")
         {
             dog.StartComeHere(player);
             K9Manager.Notify(player, dog.DogName + "：过来！（Home；PgUp 跟随 / PgDn 待命 / H 口哨 / End 让路 / G 准星攻击）");

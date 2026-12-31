@@ -64,7 +64,7 @@ public class ItemActionK9Summon : ItemAction
         EntityK9Shepherd existing = K9Manager.FindDogOf(player.world, ownerId, -1);
         if (existing != null)
         {
-            K9Manager.Notify(player, "你已经有黑背「" + existing.DogName + "」了，每人限一只。召回用口哨或命令 k9 recall。");
+            existing.TeleportBehindOwner(player); K9Manager.Notify(player, existing.DogName + " 回到你身边了。");
             return;
         }
         EntityK9Shepherd dog = K9Manager.SpawnDogFor(player);

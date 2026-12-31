@@ -38,12 +38,15 @@ public class EntityK9Shepherd : EntityEnemyAnimal
     public string OwnerPersistentId = "";
     public int OwnerEntityId = -1;
     public int Mode = ModeFollow;
+    public int Stance; // 0 Assist, 1 Defensive, 2 Passive (WoW hunter pet)
     public string DogName = "Sam";
     public Vector3 GuardPosition = Vector3.zero;
 
     private int tickCounter;
     private Vector3 lastStuckCheckPos = Vector3.zero;
     private float stuckSeconds;
+    private float lastOwnerDist = -1f;
+    private float noProgressSeconds;
     private bool adoptChecked;
 
     // v1.1.0 behaviour state
@@ -489,15 +492,17 @@ public class EntityK9Shepherd : EntityEnemyAnimal
                 ownerWasInVehicle = true;
                 Log.Out("[K9] " + DogName + " owner in vehicle (" + vehicleDesc +
                         "), waiting instead of chasing.");
-                K9Manager.Notify(owner, DogName + " 在原地等你下车，不会追车乱跑。");
+                K9Manager.Notify(owner, DogName + " 跟上车了，像无人机一样传送跟随。");
             }
-            EntityAlive nearTarget = GetAttackTarget();
-            if (nearTarget == null || !nearTarget.IsAlive() ||
-                GetDistance(nearTarget) > 15f)
+            // v1.8.0 drone-style: teleport-follow the vehicle so the
+            // dog explores with you instead of waiting at home.
+            if (GetDistance(owner) > 18f)
             {
-                IssueStop();
-                return;
+                TeleportBehindOwner(owner);
+                Log.Out("[K9] " + DogName + " teleport-followed vehicle.");
             }
+            IssueStop();
+            return;
             // A zombie is on the dog itself: fall through and fight.
         }
         else if (vehicleState == 0 && ownerWasInVehicle)
@@ -537,7 +542,22 @@ public class EntityK9Shepherd : EntityEnemyAnimal
         // One zombie scan per tick feeds protect-owner, the
         // three-level bark alert and guard-alert crouch.
         EntityAlive threat = ScanZombies(owner, ownerHurt, now);
+        // v2.0.0 WoW-style Assist: in follow mode, attack whatever
+        // the owner is attacking (hunter-pet assist stance).
+        if (threat == null && Mode == ModeFollow && !combatSuppressed)
+        {
+            try
+            {
+                EntityAlive ownerTarget = owner.GetAttackTarget();
+                if (ownerTarget != null && ownerTarget.IsAlive() &&
+                    ownerTarget != this && GetDistance(ownerTarget) < 30f)
+                    threat = ownerTarget;
+            }
+            catch (Exception) { }
+        }
         if (combatSuppressed || commandedActive) threat = null;
+        if (Stance == 2 && !commandedActive) threat = null; // Passive: never opens
+        if (Stance == 1 && !ownerHurt && !commandedActive) threat = null; // Defensive: only when owner hurt
         DecideCrouch(owner, now);
         if (threat != null && (ownerHurt || GetDistance(owner) < 20f))
         {
@@ -1124,7 +1144,7 @@ public class EntityK9Shepherd : EntityEnemyAnimal
             targetDist > 1.6f)
         {
             float t = Mathf.Clamp01((now - pounceStartTime) / 0.45f);
-            float frac = 0.85f + 0.40f * t * t;
+            float frac = 0.85f + 0.55f * t * t; // WoW Dash-style charge
             IssueMove(target.position, frac, true);
             return;
         }
@@ -1293,10 +1313,30 @@ public class EntityK9Shepherd : EntityEnemyAnimal
     {
         float moved = Vector3.Distance(position, lastStuckCheckPos);
         lastStuckCheckPos = position;
+        // v1.8.1 indoor pathing: dog may keep moving yet make no
+        // progress toward owner (circling in a room / stuck at a
+        // door). If distance to owner is not shrinking, teleport.
+        float ownerDist = GetDistance(owner);
+        if (ownerDist > 6f && lastOwnerDist > 0f &&
+            ownerDist > lastOwnerDist - 0.15f)
+        {
+            noProgressSeconds += tickDt;
+            if (noProgressSeconds >= 4f)
+            {
+                noProgressSeconds = 0f;
+                stuckSeconds = 0f;
+                Log.Out("[K9] " + DogName + " no progress toward owner (indoor pathing), teleporting.");
+                TeleportBehindOwner(owner);
+                lastOwnerDist = -1f;
+                return;
+            }
+        }
+        else noProgressSeconds = 0f;
+        lastOwnerDist = ownerDist;
         if (moved < 0.04f)
         {
             stuckSeconds += tickDt;
-            if (stuckSeconds >= 3.5f)
+            if (stuckSeconds >= 2f)
             {
                 stuckSeconds = 0f;
                 TeleportBehindOwner(owner);
